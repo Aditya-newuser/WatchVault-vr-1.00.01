@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  CATALOG_SEED_VERSION,
   DEFAULT_PREFERENCES,
   formatShortDate,
   INITIAL_VAULT_STATE,
+  SEED_ACTIVITY_IDS,
+  SEED_ITEM_MAP,
 } from '../data/seedData';
 import type {
   ActivityEntry,
@@ -15,19 +18,63 @@ import type {
 } from '../types/vault';
 
 const STORAGE_KEY = 'watchvault_local_state_v1';
+const CATALOG_VERSION_KEY = 'watchvault_catalog_seed_version';
 
 function loadInitialState(): VaultState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return INITIAL_VAULT_STATE;
+    if (!raw) {
+      window.localStorage.setItem(CATALOG_VERSION_KEY, String(CATALOG_SEED_VERSION));
+      return INITIAL_VAULT_STATE;
+    }
     const parsed = JSON.parse(raw) as Partial<VaultState>;
     if (!parsed || !Array.isArray(parsed.items)) return INITIAL_VAULT_STATE;
+
+    let mergedItems = parsed.items;
+    let mergedActivities = Array.isArray(parsed.activities) ? parsed.activities : [];
+    const savedVersion = Number(window.localStorage.getItem(CATALOG_VERSION_KEY) || '1');
+    if (savedVersion < CATALOG_SEED_VERSION) {
+      // One-time cleanup: purge ALL previously auto-added seed items from the personal library.
+      // Preserves custom, imported, external search, and explicitly user-saved items.
+      mergedItems = parsed.items.filter(
+        (item) =>
+          !SEED_ITEM_MAP.has(item.id) ||
+          Boolean(item.userAdded) ||
+          Boolean(item.isCustom && item.id.startsWith('custom-'))
+      );
+      const retainedIds = new Set(mergedItems.map((i) => i.id));
+      mergedActivities = mergedActivities.filter(
+        (act) =>
+          !SEED_ACTIVITY_IDS.has(act.id) &&
+          (retainedIds.has(act.itemId) || !SEED_ITEM_MAP.has(act.itemId))
+      );
+      window.localStorage.setItem(CATALOG_VERSION_KEY, String(CATALOG_SEED_VERSION));
+      // Immediately persist cleaned state so old auto-seeded records are removed from disk right away
+      try {
+        window.localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            ...parsed,
+            items: mergedItems,
+            activities: mergedActivities,
+          })
+        );
+      } catch {
+        // Ignore storage quota errors gracefully
+      }
+    }
+
+    const savedAvatar = parsed.preferences?.avatarUrl ?? '';
+    const isOldStockAvatar =
+      savedAvatar === '' || savedAvatar.includes('avatar_user_1798198118375');
+
     return {
-      items: parsed.items,
-      activities: Array.isArray(parsed.activities) ? parsed.activities : INITIAL_VAULT_STATE.activities,
+      items: mergedItems,
+      activities: mergedActivities,
       preferences: {
         ...DEFAULT_PREFERENCES,
         ...(parsed.preferences || {}),
+        avatarUrl: isOldStockAvatar ? '' : savedAvatar,
         homeSections: {
           ...DEFAULT_PREFERENCES.homeSections,
           ...(parsed.preferences?.homeSections || {}),
@@ -359,7 +406,32 @@ export function useVaultStore() {
       let msg = '';
       setState((prev) => {
         const target = prev.items.find((i) => i.id === itemId);
-        if (!target) return prev;
+        if (!target) {
+          const catalogItem = SEED_ITEM_MAP.get(itemId);
+          if (!catalogItem || !(catalogItem.isUpcoming || catalogItem.status === 'upcoming')) {
+            return prev;
+          }
+          msg = `Reminder set for ${catalogItem.title}`;
+          const reminderEntry: MediaItem = {
+            ...catalogItem,
+            status: 'upcoming',
+            isUpcoming: true,
+            userAdded: true,
+            reminderEnabled: true,
+            addedAt: new Date().toISOString(),
+          };
+          return {
+            ...prev,
+            items: [reminderEntry, ...prev.items],
+            activities: pushActivity(
+              prev.activities,
+              catalogItem.id,
+              catalogItem.title,
+              'reminder',
+              `Reminder enabled (${catalogItem.releaseDateLabel || 'Upcoming'})`
+            ),
+          };
+        }
         const next = !target.reminderEnabled;
         msg = next ? `Reminder set for ${target.title}` : `Reminder removed for ${target.title}`;
         return {
@@ -382,6 +454,7 @@ export function useVaultStore() {
       const created: MediaItem = {
         ...newItem,
         id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        userAdded: true,
         addedAt: new Date().toISOString(),
         lastWatchedLabel:
           newItem.status === 'watched' || newItem.status === 'watching' ? formatShortDate() : undefined,
@@ -411,6 +484,16 @@ export function useVaultStore() {
       setState((prev) => {
         const exists = prev.items.some((i) => i.id === item.id || i.title.toLowerCase() === item.title.toLowerCase());
         const today = formatShortDate();
+        const statusLabel =
+          status === 'watched'
+            ? 'Watched'
+            : status === 'watching'
+            ? 'Watching'
+            : status === 'on_hold'
+            ? 'On Hold'
+            : status === 'upcoming'
+            ? 'Upcoming'
+            : 'Watch Later';
         if (exists) {
           return {
             ...prev,
@@ -419,7 +502,10 @@ export function useVaultStore() {
                 ? {
                     ...it,
                     status,
+                    userAdded: true,
+                    isUpcoming: status === 'upcoming',
                     lastWatchedLabel: status === 'watched' || status === 'watching' ? today : it.lastWatchedLabel,
+                    watchedDateIso: status === 'watched' ? new Date().toISOString() : it.watchedDateIso,
                   }
                 : it
             ),
@@ -428,6 +514,8 @@ export function useVaultStore() {
         const created: MediaItem = {
           ...item,
           status,
+          userAdded: true,
+          isUpcoming: status === 'upcoming',
           lastWatchedLabel: status === 'watched' || status === 'watching' ? today : undefined,
           watchedDateIso: status === 'watched' ? new Date().toISOString() : undefined,
           addedAt: new Date().toISOString(),
@@ -440,7 +528,7 @@ export function useVaultStore() {
             created.id,
             created.title,
             'added',
-            `Saved from ${created.source} (${status === 'watched' ? 'Watched' : 'Watch Later'})`
+            `Added from ${created.source} (${statusLabel})`
           ),
         };
       });
@@ -469,6 +557,7 @@ export function useVaultStore() {
             ...raw,
             id: `imp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
             status: targetStatus,
+            userAdded: true,
             addedAt: new Date().toISOString(),
             lastWatchedLabel: targetStatus === 'watched' || targetStatus === 'watching' ? formatShortDate() : undefined,
             watchedDateIso: targetStatus === 'watched' ? new Date().toISOString() : undefined,
@@ -550,8 +639,9 @@ export function useVaultStore() {
 
   const resetVault = useCallback(() => {
     window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.setItem(CATALOG_VERSION_KEY, String(CATALOG_SEED_VERSION));
     setState(INITIAL_VAULT_STATE);
-    showToast('Vault reset to default library', 'info');
+    showToast('Vault cleared — your library is now empty', 'info');
   }, [showToast]);
 
   const exportVaultAsJson = useCallback(() => {

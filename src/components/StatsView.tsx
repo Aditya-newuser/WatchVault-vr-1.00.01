@@ -171,7 +171,12 @@ export function StatsView({ items, activities, stats, onOpenDetail }: StatsViewP
               By Format
             </h2>
             <div className="flex flex-col gap-3">
-              {formatEntries.map(([key, count]) => (
+              {formatEntries.length === 0 ? (
+                <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Add titles to your library to see your format breakdown.
+                </p>
+              ) : (
+              formatEntries.map(([key, count]) => (
                 <div key={key} className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-light-on-surface dark:text-dark-on-surface">
@@ -188,7 +193,8 @@ export function StatsView({ items, activities, stats, onOpenDetail }: StatsViewP
                     />
                   </div>
                 </div>
-              ))}
+              ))
+              )}
             </div>
           </section>
 
@@ -201,7 +207,12 @@ export function StatsView({ items, activities, stats, onOpenDetail }: StatsViewP
               <Globe2 className="w-4 h-4 text-cyan-accent-light dark:text-cyan-accent" aria-hidden="true" />
             </div>
             <div className="flex flex-col gap-3">
-              {countryEntries.map(([country, count]) => (
+              {countryEntries.length === 0 ? (
+                <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Your country and regional cinema breakdown will appear here once you save titles.
+                </p>
+              ) : (
+              countryEntries.map(([country, count]) => (
                 <div key={country} className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-light-on-surface dark:text-dark-on-surface">
@@ -218,7 +229,8 @@ export function StatsView({ items, activities, stats, onOpenDetail }: StatsViewP
                     />
                   </div>
                 </div>
-              ))}
+              ))
+              )}
             </div>
           </section>
         </div>
@@ -229,6 +241,11 @@ export function StatsView({ items, activities, stats, onOpenDetail }: StatsViewP
             <h2 className="font-display text-lg font-semibold text-light-on-surface dark:text-dark-on-surface">
               Highest Rated in Vault
             </h2>
+            {topRated.length === 0 ? (
+              <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Rate or save titles in your library to highlight your favorites here.
+              </p>
+            ) : (
             <div className="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
               {topRated.map((item, idx) => (
                 <button
@@ -256,6 +273,7 @@ export function StatsView({ items, activities, stats, onOpenDetail }: StatsViewP
                 </button>
               ))}
             </div>
+            )}
           </section>
 
           <section className="p-5 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">

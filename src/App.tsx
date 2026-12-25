@@ -6,11 +6,12 @@ import { ExploreView } from './components/ExploreView';
 import { HomeView } from './components/HomeView';
 import { ImportPlaylistView } from './components/ImportPlaylistView';
 import { LibraryView } from './components/LibraryView';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { ProfileView } from './components/ProfileView';
 import { StatsView } from './components/StatsView';
 import { TitleDetailModal } from './components/TitleDetailModal';
 import { useVaultStore } from './hooks/useVaultStore';
-import type { AppRoute, LibraryTab } from './types/vault';
+import type { AppRoute, LibraryTab, MediaItem } from './types/vault';
 
 export default function App() {
   const store = useVaultStore();
@@ -20,6 +21,7 @@ export default function App() {
   const [libraryTab, setLibraryTab] = useState<LibraryTab>('watched');
   const [prefillCustomTitle, setPrefillCustomTitle] = useState('');
   const [detailItemId, setDetailItemId] = useState<string | null>(null);
+  const [previewItem, setPreviewItem] = useState<MediaItem | null>(null);
 
   const navigate = (next: AppRoute) => {
     if (next === 'add-custom' || next === 'import-playlist') {
@@ -40,7 +42,20 @@ export default function App() {
 
   const activeDetailItem = detailItemId
     ? store.items.find((i) => i.id === detailItemId) || null
-    : null;
+    : previewItem;
+
+  const isUnsavedPreview = Boolean(!detailItemId && previewItem);
+
+  const handleOpenDetail = (item: MediaItem) => {
+    const exists = store.items.some((i) => i.id === item.id);
+    if (exists) {
+      setPreviewItem(null);
+      setDetailItemId(item.id);
+    } else {
+      setDetailItemId(null);
+      setPreviewItem(item);
+    }
+  };
 
   const isTaskFlow = route === 'add-custom' || route === 'import-playlist';
 
@@ -71,7 +86,7 @@ export default function App() {
             onToggleWatched={store.toggleWatched}
             onToggleReminder={store.toggleReminder}
             onStartWatching={(id) => store.updateItemStatus(id, 'watching')}
-            onOpenDetail={(item) => setDetailItemId(item.id)}
+            onOpenDetail={handleOpenDetail}
             onToggleSection={store.toggleHomeSection}
             onOpenLibraryTab={(tab) => {
               setLibraryTab(tab);
@@ -88,7 +103,7 @@ export default function App() {
             onToggleWatched={store.toggleWatched}
             onSaveExternal={store.upsertExternalItem}
             onToggleReminder={store.toggleReminder}
-            onOpenDetail={(item) => setDetailItemId(item.id)}
+            onOpenDetail={handleOpenDetail}
             onAddCustom={(title) => {
               setPrefillCustomTitle(title);
               navigate('add-custom');
@@ -138,6 +153,7 @@ export default function App() {
             onExportCsv={store.exportVaultAsCsv}
             onSyncNow={store.syncCatalogNow}
             onResetVault={store.resetVault}
+            onShowToast={store.showToast}
           />
         )}
 
@@ -170,7 +186,16 @@ export default function App() {
       {activeDetailItem && (
         <TitleDetailModal
           item={activeDetailItem}
-          onClose={() => setDetailItemId(null)}
+          isUnsavedPreview={isUnsavedPreview}
+          onSaveExternal={(item, status) => {
+            store.upsertExternalItem(item, status);
+            setPreviewItem(null);
+            setDetailItemId(item.id);
+          }}
+          onClose={() => {
+            setDetailItemId(null);
+            setPreviewItem(null);
+          }}
           onUpdateStatus={store.updateItemStatus}
           onUpdateFields={store.updateItemFields}
           onToggleEpisode={store.toggleEpisodeNumber}
@@ -219,6 +244,8 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <OfflineIndicator />
     </>
   );
 }

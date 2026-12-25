@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  CATALOG_ITEMS,
   CATEGORY_LABELS,
   COUNTRIES,
   getGreeting,
@@ -29,6 +30,7 @@ import type {
 } from '../types/vault';
 import { WatchVaultLogo } from './AppShell';
 import { PosterImage } from './PosterImage';
+import { UserAvatar } from './UserAvatar';
 
 interface HomeViewProps {
   items: MediaItem[];
@@ -61,6 +63,7 @@ const DISCOVER_TABS = [
   { id: 'anime', label: 'Animated' },
   { id: 'live', label: 'Live' },
   { id: 'podcast', label: 'Podcasts' },
+  { id: 'youtube', label: 'YouTube' },
 ];
 
 const SECTION_LABELS: Array<{ key: keyof HomeSectionsConfig; label: string; desc: string }> = [
@@ -69,7 +72,7 @@ const SECTION_LABELS: Array<{ key: keyof HomeSectionsConfig; label: string; desc
   { key: 'randomWheel', label: 'Random Find Wheel', desc: 'Spin to pick something from your vault' },
   { key: 'vaultStats', label: 'Your Vault Stats', desc: 'Watch time and episode totals' },
   { key: 'recentlyWatched', label: 'Recently Watched', desc: 'Quick-tick completed posters' },
-  { key: 'discover', label: 'Discover & Watch Later', desc: 'Category & country browser' },
+  { key: 'discover', label: 'Discover', desc: 'Browse catalog · Preview & add to library' },
   { key: 'upcoming', label: 'Upcoming Releases', desc: 'Release radar with reminders' },
 ];
 
@@ -163,19 +166,34 @@ export function HomeView({
     return [...watched, ...extra];
   }, [stats.watchedItems, stats.watchLaterItems]);
 
-  // Discover & Watch Later filtered list
-  const discoverList = useMemo(() => {
-    return libraryItems.filter((item) => {
-      const catOk = discoverCat === 'all' || item.category === discoverCat;
-      const countryOk = discoverCountry === 'All Countries' || item.country === discoverCountry;
-      return catOk && countryOk;
-    });
-  }, [libraryItems, discoverCat, discoverCountry]);
+  // Discover reads from read-only CATALOG_ITEMS so browsing never adds items to the user's library
+  const savedById = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
 
-  // Upcoming Releases filtered list
+  const discoverList = useMemo(() => {
+    const browsePool = CATALOG_ITEMS.filter((i) => !i.isUpcoming && i.status !== 'upcoming');
+    return browsePool
+      .filter((item) => {
+        const catOk = discoverCat === 'all' || item.category === discoverCat;
+        const countryOk = discoverCountry === 'All Countries' || item.country === discoverCountry;
+        return catOk && countryOk;
+      })
+      .map((item) => savedById.get(item.id) || item);
+  }, [discoverCat, discoverCountry, savedById]);
+
+  // Upcoming Releases reads from read-only CATALOG_ITEMS overlaid with user reminder state
   const upcomingList = useMemo(() => {
-    return stats.upcomingItems.filter((item) => upcomingFmt === 'all' || item.category === upcomingFmt);
-  }, [stats.upcomingItems, upcomingFmt]);
+    const catalogUpcoming = CATALOG_ITEMS.filter((i) => i.isUpcoming || i.status === 'upcoming').map(
+      (item) => {
+        const saved = savedById.get(item.id);
+        return saved ? { ...item, reminderEnabled: Boolean(saved.reminderEnabled) } : item;
+      }
+    );
+    const catalogIds = new Set(catalogUpcoming.map((i) => i.id));
+    const userUpcoming = stats.upcomingItems.filter((i) => !catalogIds.has(i.id));
+    return [...userUpcoming, ...catalogUpcoming].filter(
+      (item) => upcomingFmt === 'all' || item.category === upcomingFmt
+    );
+  }, [stats.upcomingItems, upcomingFmt, savedById]);
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -234,14 +252,12 @@ export function HomeView({
               type="button"
               onClick={() => onNavigate('profile')}
               aria-label="Open profile"
-              className="w-10 h-10 rounded-full overflow-hidden border border-electric-purple shrink-0 cursor-pointer"
+              className="w-10 h-10 rounded-full overflow-hidden border border-light-outline dark:border-dark-outline shrink-0 cursor-pointer"
             >
-              <PosterImage
+              <UserAvatar
                 src={preferences.avatarUrl}
                 alt={`${preferences.vaultOwnerName} profile photo`}
-                title={preferences.vaultOwnerName}
-                className="w-full h-full"
-                loading="eager"
+                className="w-full h-full rounded-full"
               />
             </button>
           </div>
@@ -378,7 +394,7 @@ export function HomeView({
 
             {stats.watchingItems.length === 0 ? (
               <div className="mx-4 md:mx-8 p-5 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Nothing currently active. Start a title from your Watch Later list or add a custom show.
+                Nothing currently active. Add a title from Discover, Explore, or Add Custom to track progress.
               </div>
             ) : (
               <div className="flex md:grid md:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4 overflow-x-auto md:overflow-visible no-scrollbar px-4 md:px-8">
@@ -803,6 +819,11 @@ export function HomeView({
               </button>
             </div>
 
+            {recentlyWatchedStrip.length === 0 ? (
+              <div className="mx-4 md:mx-8 p-5 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Your library is empty. Save or mark any title watched from Discover or Explore and it will appear here.
+              </div>
+            ) : (
             <div className="flex md:grid md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4 overflow-x-auto md:overflow-visible no-scrollbar px-4 md:px-8">
               {recentlyWatchedStrip.map((item) => {
                 const isWatched = item.status === 'watched';
@@ -871,6 +892,7 @@ export function HomeView({
                 );
               })}
             </div>
+            )}
           </section>
         )}
 
@@ -882,12 +904,12 @@ export function HomeView({
                 id="heading-discover"
                 className="font-display text-xl font-semibold text-light-on-surface dark:text-dark-on-surface"
               >
-                Discover &amp; Watch Later
+                Discover
               </h2>
               <button
                 type="button"
                 onClick={() => {
-                  const pool = stats.watchLaterItems.length > 0 ? stats.watchLaterItems : libraryItems;
+                  const pool = discoverList.length > 0 ? discoverList : CATALOG_ITEMS.filter((i) => !i.isUpcoming);
                   if (pool.length > 0) {
                     const pick = pool[Math.floor(Math.random() * pool.length)];
                     onOpenDetail(pick);
@@ -970,7 +992,7 @@ export function HomeView({
               </div>
             ) : (
               <div className="flex md:grid md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 md:gap-4 overflow-x-auto md:overflow-visible no-scrollbar px-4 md:px-8">
-                {discoverList.slice(0, 6).map((item) => (
+                {discoverList.slice(0, 12).map((item) => (
                   <article
                     key={item.id}
                     onClick={() => onOpenDetail(item)}
@@ -995,7 +1017,7 @@ export function HomeView({
                         {item.title}
                       </h3>
                       <p className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums truncate">
-                        {item.year} · {item.source}
+                        {item.year} · {item.language}
                         {item.rating ? ` · ${item.rating.toFixed(1)}` : ''}
                       </p>
                     </div>
@@ -1048,6 +1070,18 @@ export function HomeView({
               })}
             </div>
 
+            {upcomingList.length === 0 ? (
+              <div className="mx-4 md:mx-8 p-5 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-between gap-3">
+                <span>No upcoming releases in this format yet.</span>
+                <button
+                  type="button"
+                  onClick={() => setUpcomingFmt('all')}
+                  className="text-xs font-semibold text-cyan-accent-light dark:text-cyan-accent hover:underline cursor-pointer shrink-0"
+                >
+                  Show all
+                </button>
+              </div>
+            ) : (
             <div className="flex md:grid md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4 overflow-x-auto md:overflow-visible no-scrollbar px-4 md:px-8">
               {upcomingList.map((item) => {
                 const reminded = Boolean(item.reminderEnabled);
@@ -1100,6 +1134,7 @@ export function HomeView({
                 );
               })}
             </div>
+            )}
           </section>
         )}
       </main>

@@ -9,7 +9,8 @@ import {
   User,
 } from 'lucide-react';
 import type { AppRoute } from '../types/vault';
-import { PosterImage } from './PosterImage';
+import { PWAInstallButton } from './PWAInstallButton';
+import { UserAvatar } from './UserAvatar';
 
 interface AppShellProps {
   route: AppRoute;
@@ -125,6 +126,7 @@ export function AppShell({
                 <ListPlus className="w-4 h-4 text-cyan-accent-light dark:text-cyan-accent" aria-hidden="true" />
                 <span>Import Playlist</span>
               </button>
+              <PWAInstallButton variant="button" />
             </div>
           </div>
 
@@ -133,11 +135,10 @@ export function AppShell({
             onClick={() => onNavigate('profile')}
             className="flex items-center gap-3 p-2.5 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-purple transition-colors text-left cursor-pointer"
           >
-            <PosterImage
+            <UserAvatar
               src={avatarUrl}
               alt={`${ownerName} profile photo`}
-              title={ownerName}
-              className="w-9 h-9 rounded-full shrink-0 border border-electric-purple"
+              className="w-9 h-9 rounded-full shrink-0 border border-light-outline dark:border-dark-outline"
             />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface truncate">

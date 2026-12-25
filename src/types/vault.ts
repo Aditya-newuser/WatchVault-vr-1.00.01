@@ -2,7 +2,7 @@ export type WatchStatus = 'watching' | 'watch_later' | 'watched' | 'on_hold' | '
 
 export type ContentCategory = 'movie' | 'series' | 'anime' | 'live' | 'podcast' | 'youtube';
 
-export type ProviderSource = 'Local' | 'TMDB' | 'AniList' | 'TVmaze' | 'YouTube' | 'IMDb';
+export type ProviderSource = 'Local' | 'TMDB' | 'AniList' | 'TVmaze' | 'YouTube' | 'IMDb' | 'Wikipedia';
 
 export type AppRoute = 'home' | 'explore' | 'library' | 'stats' | 'profile' | 'add-custom' | 'import-playlist';
 
@@ -42,11 +42,13 @@ export interface MediaItem {
   reminderEnabled?: boolean;
   isUpcoming?: boolean;
   isCustom?: boolean;
+  userAdded?: boolean;
   tags?: string[]; // e.g. ["Must Watch", "K-Dramas", "High Priority", "Weekend List"]
   moods?: MoodType[];
   notes?: string;
   externalUrl?: string;
   externalId?: string;
+  cast?: string;
   addedAt: string;
 }
 
