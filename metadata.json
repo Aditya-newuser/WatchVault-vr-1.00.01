@@ -1,0 +1,6 @@
+{
+  "name": "WatchVault",
+  "description": "Your private local-first entertainment tracker for movies, series, anime, YouTube essays, live events, and podcasts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

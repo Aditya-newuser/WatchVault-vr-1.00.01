@@ -1,0 +1,658 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WatchVault — Universal Search Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5433182cfef72963===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-purple': '#3653C7',
+        'cyan-accent': '#EEC063',
+        'completed-green': '#45DFA4',
+        'vault-bg': '#10131C',
+        'vault-secondary': '#181B24',
+        'vault-card': '#1C1F29',
+        'light-primary': '#1639AE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3653C7',
+        'light-on-primary-container': '#CFD5FF',
+        'light-secondary': '#7A5900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDCE6F',
+        'light-on-secondary-container': '#775600',
+        'light-tertiary': '#005037',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006B4A',
+        'light-on-tertiary-container': '#5AF0B4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#181B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D8D9E6',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#ECEDFA',
+        'light-surface-container-high': '#E6E7F4',
+        'light-surface-container-highest': '#E0E2EF',
+        'light-on-surface': '#181B24',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757685',
+        'light-outline-variant': '#C5C5D6',
+        'light-inverse-surface': '#2D303A',
+        'light-inverse-on-surface': '#EFF0FD',
+        'light-inverse-primary': '#B8C3FF',
+        'light-completed': '#005037',
+        'light-on-completed': '#FFFFFF',
+        'light-completed-container': '#5AF0B4',
+        'light-on-completed-container': '#002114',
+        'dark-primary': '#B8C3FF',
+        'dark-on-primary': '#002387',
+        'dark-primary-container': '#3653C7',
+        'dark-on-primary-container': '#CFD5FF',
+        'dark-secondary': '#EEC063',
+        'dark-on-secondary': '#402D00',
+        'dark-secondary-container': '#7D5B00',
+        'dark-on-secondary-container': '#FFD78A',
+        'dark-tertiary': '#45DFA4',
+        'dark-on-tertiary': '#003825',
+        'dark-tertiary-container': '#006B4A',
+        'dark-on-tertiary-container': '#5AF0B4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#10131C',
+        'dark-on-background': '#E0E2EF',
+        'dark-surface': '#10131C',
+        'dark-surface-dim': '#10131C',
+        'dark-surface-bright': '#363943',
+        'dark-surface-container-lowest': '#0B0E17',
+        'dark-surface-container-low': '#181B24',
+        'dark-surface-container': '#1C1F29',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E0E2EF',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C5C5D6',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E0E2EF',
+        'dark-inverse-on-surface': '#2D303A',
+        'dark-inverse-primary': '#3754C8',
+        'dark-completed': '#45DFA4',
+        'dark-on-completed': '#003825',
+        'dark-completed-container': '#005137',
+        'dark-on-completed-container': '#68FCBF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface dark:bg-dark-surface flex flex-col pb-24 relative">
+
+    <!-- Top App Header (Matches Home Shell) -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-electric-purple flex items-center justify-center text-light-on-primary">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"></rect>
+              <path d="M10 9.5L15 12L10 14.5V9.5Z" fill="currentColor"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface leading-none">WatchVault</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-completed-green">Local Vault · Synced</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search filters" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-purple transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-purple transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-cyan-accent"></span>
+          </button>
+
+          <a href="#profile" aria-label="Open profile" class="w-10 h-10 rounded-full overflow-hidden border border-electric-purple shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyLodVVcDg2Wi3IIZkKdKLGZ0SY7-PzM5lhAAYxTlZDsfNYSD5AMB4Rya5tT8uqSpTTf1Ne2ntF73zdCxTVLLXuMPcT2xeN6SGf-GEqB1zADiBMMI4TS7Oy4Y_w0hItHobsrX4TfASvMf-ZOBy78InLV6e3vjcn3BttcMZ5bnjt2reV_KYrhAEHrNm_ZcQVM7EzHA8hkmtHk2TY3d3V810L4Aus1h8T7XXintmwq8aA8bOXMA" alt="Alex Rivera profile photo" class="w-full h-full object-cover" data-stitch-original-src="457d2784b7333f5e===../../images/avatar_user.jpg">
+          </a>
+        </div>
+      </div>
+
+      <!-- Universal Search Input -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-electric-purple transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg text-cyan-accent" aria-hidden="true">search</span>
+        <input id="search-results-input" type="search" value="Dune" aria-label="Search across Local Vault, TMDB, AniList, TVmaze, and YouTube" placeholder="Search movies, anime, dramas, YouTube..." class="w-full bg-transparent border-none p-0 text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+        <button type="button" id="clear-search-btn" aria-label="Clear search query" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </form>
+
+      <!-- Multi-Provider Status Strip -->
+      <div aria-label="Provider search status" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-completed-green border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+          Local
+        </span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-completed-green border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+          TMDB
+        </span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-completed-green border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+          AniList
+        </span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-cyan-accent border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">sync</span>
+          TVmaze
+        </span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-completed-green border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+          YouTube
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Search Results -->
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Type Filter Tabs & Sort -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="overflow-x-auto no-scrollbar">
+          <div role="tablist" aria-label="Filter results by content type" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <button role="tab" aria-selected="true" data-type-tab="all" class="shrink-0 px-gutter-md py-gutter-xs rounded-md bg-electric-purple text-light-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">All (6)</span>
+            </button>
+            <button role="tab" aria-selected="false" data-type-tab="upcoming" class="shrink-0 px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Upcoming</span>
+            </button>
+            <button role="tab" aria-selected="false" data-type-tab="movie" class="shrink-0 px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Movies</span>
+            </button>
+            <button role="tab" aria-selected="false" data-type-tab="series" class="shrink-0 px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Scripted</span>
+            </button>
+            <button role="tab" aria-selected="false" data-type-tab="anime" class="shrink-0 px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Animated</span>
+            </button>
+            <button role="tab" aria-selected="false" data-type-tab="live" class="shrink-0 px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span>
+            </button>
+            <button role="tab" aria-selected="false" data-type-tab="podcast" class="shrink-0 px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Podcasts</span>
+            </button>
+            <button role="tab" aria-selected="false" data-type-tab="youtube" class="shrink-0 px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">YouTube</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Country / Origin Filter Strip -->
+        <div class="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar" role="group" aria-label="Filter by country">
+          <button type="button" data-country-pill="all" aria-pressed="true" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-cyan-accent border border-cyan-accent">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">All Countries</span>
+          </button>
+          <button type="button" data-country-pill="USA" aria-pressed="false" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">USA</span>
+          </button>
+          <button type="button" data-country-pill="Japan" aria-pressed="false" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">Japan</span>
+          </button>
+          <button type="button" data-country-pill="South Korea" aria-pressed="false" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">South Korea</span>
+          </button>
+          <button type="button" data-country-pill="India" aria-pressed="false" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">India</span>
+          </button>
+          <button type="button" data-country-pill="UK" aria-pressed="false" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">UK</span>
+          </button>
+          <button type="button" data-country-pill="France" aria-pressed="false" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">France</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <p id="results-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+            Showing 6 merged results · Synced every 2d
+          </p>
+          <button type="button" class="inline-flex items-center gap-gutter-xs text-cyan-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sort</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Most Relevant</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Cards Stack -->
+      <div id="results-list" class="flex flex-col gap-gutter-md">
+
+        <!-- Result 1: Movie (TMDB) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-result-type="movie" data-result-title="dune part two sci-fi" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWrpYyowRwU7Iv7N6wy4PCCIdOV_AXwlUuO0eXjDWOuNps1c2SQ_9nh3irx91sqaFe7qobh3_2wZsfwKMXbMFHNEUJEe-zaPAY62iOnK0JLZisfyY2A1_ENS4xW-HyUPX2vwmvD4DHCkkOQFvjCeay6wi2KFEzczswsibyhQWJgPzUuWrBVUc9APIpjCbk9Kg27ZWsFjYMwIZySvikRCFpncCVZEeqN7muHOA-jkBoT35jJPw" alt="Dune: Part Two poster" class="w-20 h-28 object-cover rounded-sm shrink-0" data-stitch-original-src="5980d874df5fa662===../../images/poster_dune.jpg">
+          <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-cyan-accent">
+                  Movie · TMDB
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                  8.5★
+                </span>
+              </div>
+              <h2 data-result-heading data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                Dune: Part Two
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                2024 · USA · English · 166m
+              </p>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm">
+              <button type="button" data-save-later class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_add</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Watch Later</span>
+              </button>
+              <button type="button" data-watch-tick data-watched="false" aria-label="Mark Dune: Part Two as watched" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-electric-purple text-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Mark Watched</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Result 2: TV Series (TVmaze + Local, Metadata Unavailable example) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-result-type="series" data-result-title="dune prophecy sisterhood series" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJefpFUNJ4oIAvM8LrPUkpJ-2wBgC8hswomGEmfAmTX-zyZFHKzRe0rOShVEpf1ZMXMBHAlZhAKWyyAieh1azcoBJ0HUVDbNF0ItZ_z_BpJI3B2dEdrNY9MMvKdvw60knTxwQnZtqOW_-FhdkBoXb_9T5sQMRwAhL2ossjpL8Rxa7wnI3UqkK3t4RfZpmTx-BSYXUhf74L9lPtyOSvzVgzTgaUUYZoiqeBUnpN7BPI-FHUmEZ0eUuc3R5Taz4" alt="Dune: Prophecy poster" class="w-20 h-28 object-cover rounded-sm shrink-0" data-stitch-original-src="dc07fafae8e09993===../../images/poster_interstellar.jpg">
+          <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Series · TVmaze
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Rating N/A
+                </span>
+              </div>
+              <h2 data-result-heading data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                Dune: Prophecy
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                2024 · USA · English · 6 Eps
+              </p>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-cyan-accent">
+                Plan to Watch
+              </span>
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Open Details</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Result 3: Anime (AniList + Local Vault match) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-result-type="anime" data-result-title="attack on titan shingeki no kyojin anime" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdhMryFNVxUjteaY-wR_oEreykfTinWbtPnwHDQVgcAe-yekHZrpOW_cZ3MqNGoaZmhg4WuGHWwxezL0vFEcwz8lLmkonGkBkOGjhz_QLAxwrDRijn7RpXUhyNoPZFLDA888248opPQm3ND5MgBeuIXoF0FqCEekekQjfJYblzVRXfspEAvMrI616NVfvUMfXKJsq5q_QrOEPDMDfWeoe93LjljaU8T3w2FqmHYZ-Kp7U4eA" alt="Attack on Titan poster" class="w-20 h-28 object-cover rounded-sm shrink-0" data-stitch-original-src="252c6d05e4951759===../../images/poster_aot.jpg">
+          <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-cyan-accent">
+                  Anime · AniList
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                  8.9★
+                </span>
+              </div>
+              <h2 data-result-heading data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                Attack on Titan
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                進撃の巨人 · 2013 · Japan · Japanese
+              </p>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-cyan-accent tabular-nums">
+                Watching · S02 E08/12
+              </span>
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-electric-purple text-light-on-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Episodes</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Result 4: YouTube Video Essay -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-result-type="youtube" data-result-title="how dune was shot imax youtube" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP_9Mh7R290t597_TpdzLv7Z_Xe9OQaJyFfPAVW0uVOCIzGzCwxRHu76C6BuE_0OgPib5gaqlRCHr8O72_AZRvwwdFpVmGSsWFLF4j0QQLP8y0nW8wWek_A2PfFjdgw4y2ISbjN5xB3tzHO4LsF8s0T8gGK6kGUCxvJX3TpHQiEUfPVPhMp9iSPdmxjPaLDIJYaqRQ7CfMalpnJpL2mcaClAMTwXj9AH0d3qiel-JPtx2lMLoaRfQpknoeop8" alt="YouTube video essay thumbnail" class="w-28 h-16 object-cover rounded-sm shrink-0" data-stitch-original-src="a92562a1b35296da===../../images/thumb_youtube_essay.jpg">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  YouTube · Video
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-completed-green">
+                  Watched
+                </span>
+              </div>
+              <h2 data-result-heading data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface line-through opacity-75">
+                How Dune Was Shot in IMAX
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                StudioBinder · 2024 · 24m
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Result 5: Upcoming Scripted Series -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-result-type="series" data-result-upcoming="true" data-result-country="USA" data-result-title="severance season 3 upcoming apple tv" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbYajxk_myu5JvFzqdUCv1j-MnzyJBQpf_zFIaf9wfdZU4p9zG1swjVYyGGRW34p7dNSVRMmjP7s1nfTvH_FQqkmJYOx7VWSU6aXu4fDpOWRc2h5pOyXGcgyJ9zofpN00tElk7NLUQo5p5QFSYKEjsQGAz98RZXtqJx4H6Eqpl61Z6CkKGYw1sART_w8Gj42Z-8bJB2A93U4iD-DLu92JX9r7GsjlZB_HNGdU8ZXmvHgX7d4VRRQ5LvPA" alt="Severance Season 3 poster" loading="lazy" decoding="async" class="w-20 h-28 object-cover rounded-sm shrink-0" data-stitch-original-src="e8af08c77796af00===../../images/poster_severance.jpg">
+          <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-cyan-accent">
+                  Upcoming · Scripted
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-completed-green tabular-nums">
+                  Jan 14
+                </span>
+              </div>
+              <h2 data-result-heading data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                Severance · Season 3
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                2027 · USA · Apple TV · Auto-synced
+              </p>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                All formats radar
+              </span>
+              <button type="button" data-save-later class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-electric-purple text-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Remind Me</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Result 6: Upcoming Animated Film -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-result-type="anime" data-result-upcoming="true" data-result-country="Japan" data-result-title="infinity castle arc anime japan upcoming" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdTiKX5ENZMUTGd2X9AngiuTNd55zd2p623sAueUtSKtKtlLffDCZx8lu3-eYM1d3LZgP2kKHGgG_XzSqpVfQUx3pjp9RLtVFLkgjTI3LlXBL_CCb-ICqyLitYNU4E0LXOQgZthzAbDHu9fZBgTjtW6V_sa0GnKa1Z3miS6N_0H0Ig__WOCDWHWbrDPdFonlTQyNMJONOXTXX20DmWOr8M2wFrved8KxAl704EtEaGvDn3bKvYknT3OOQ" alt="Infinity Castle Arc poster" loading="lazy" decoding="async" class="w-20 h-28 object-cover rounded-sm shrink-0" data-stitch-original-src="7d460374831095f8===../../images/poster_your_name.jpg">
+          <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-cyan-accent">
+                  Upcoming · Animated
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-completed-green tabular-nums">
+                  Feb 05
+                </span>
+              </div>
+              <h2 data-result-heading data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                Infinity Castle Arc
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                2027 · Japan · AniList · Auto-synced
+              </p>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                All formats radar
+              </span>
+              <button type="button" data-save-later class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-electric-purple text-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Remind Me</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+      </div>
+
+      <!-- Custom Content Fallback Card -->
+      <section class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+            Missing from all providers?
+          </h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Add any regional film, fan edit, or indie series directly to your local vault.
+          </p>
+        </div>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-electric-purple text-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Add Custom</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- 5-Tab Bottom Navigation Bar (Matches Home Shell, Explore Active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-20 max-w-md mx-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#home" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#explore" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore</span>
+          </a>
+        </li>
+        <li>
+          <a href="#library" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">video_library</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Library</span>
+          </a>
+        </li>
+        <li>
+          <a href="#stats" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Stats</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var input = document.getElementById('search-results-input');
+      var clearBtn = document.getElementById('clear-search-btn');
+      var tabs = document.querySelectorAll('[data-type-tab]');
+      var cards = document.querySelectorAll('[data-result-type]');
+      var countEl = document.getElementById('results-count');
+      var countryPills = document.querySelectorAll('[data-country-pill]');
+      var activeType = 'all';
+      var activeCountry = 'all';
+
+      function applyFilters() {
+        var q = (input.value || '').trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var isUpcoming = card.getAttribute('data-result-upcoming') === 'true';
+          var typeMatch = activeType === 'all' ||
+            (activeType === 'upcoming' ? isUpcoming : card.getAttribute('data-result-type') === activeType);
+          var countryAttr = card.getAttribute('data-result-country') || '';
+          var countryMatch = activeCountry === 'all' || countryAttr === activeCountry || (card.textContent || '').indexOf(activeCountry) !== -1;
+          var textMatch = !q || (card.getAttribute('data-result-title') || '').indexOf(q) !== -1;
+          var show = typeMatch && countryMatch && textMatch;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        countEl.textContent = 'Showing ' + visible + ' merged result' + (visible === 1 ? '' : 's') + ' · Synced every 2d';
+      }
+
+      countryPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeCountry = pill.getAttribute('data-country-pill');
+          countryPills.forEach(function (p) {
+            var on = p === pill;
+            p.setAttribute('aria-pressed', String(on));
+            p.classList.toggle('bg-light-surface-container-high', on);
+            p.classList.toggle('dark:bg-dark-surface-container-high', on);
+            p.classList.toggle('text-cyan-accent', on);
+            p.classList.toggle('border-cyan-accent', on);
+            p.classList.toggle('bg-light-surface-container', !on);
+            p.classList.toggle('dark:bg-dark-surface-container', !on);
+            p.classList.toggle('text-light-on-surface-variant', !on);
+            p.classList.toggle('dark:text-dark-on-surface-variant', !on);
+            p.classList.toggle('border-light-outline-variant', !on);
+            p.classList.toggle('dark:border-dark-outline-variant', !on);
+          });
+          applyFilters();
+        });
+      });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeType = tab.getAttribute('data-type-tab');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-electric-purple', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+            t.classList.toggle('dark:text-dark-on-surface-variant', !active);
+          });
+          applyFilters();
+        });
+      });
+
+      if (input) {
+        input.addEventListener('input', applyFilters);
+      }
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          input.value = '';
+          applyFilters();
+          input.focus();
+        });
+      }
+
+      document.querySelectorAll('[data-watch-tick]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var watched = btn.getAttribute('data-watched') === 'true';
+          var next = !watched;
+          btn.setAttribute('data-watched', String(next));
+          var card = btn.closest('article');
+          var heading = card ? card.querySelector('[data-result-heading]') : null;
+          var label = btn.querySelector('span[data-design-text-token]');
+          if (next) {
+            btn.classList.remove('bg-electric-purple', 'text-light-on-primary');
+            btn.classList.add('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-completed-green', 'border', 'border-completed-green');
+            if (label) label.textContent = 'Watched';
+            if (heading) heading.classList.add('line-through', 'opacity-75');
+          } else {
+            btn.classList.add('bg-electric-purple', 'text-light-on-primary');
+            btn.classList.remove('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-completed-green', 'border', 'border-completed-green');
+            if (label) label.textContent = 'Mark Watched';
+            if (heading) heading.classList.remove('line-through', 'opacity-75');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

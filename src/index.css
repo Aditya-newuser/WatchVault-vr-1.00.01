@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* WatchVault Brand & Semantic Colors */
+  --color-electric-purple: #3653C7;
+  --color-electric-purple-hover: #2E48B2;
+  --color-cyan-accent: #EEC063;
+  --color-cyan-accent-light: #9A6E00;
+  --color-completed-green: #45DFA4;
+  --color-completed-green-light: #006B4A;
+
+  /* Vault Neutrals (Dark Reference) */
+  --color-vault-bg: #10131C;
+  --color-vault-secondary: #181B24;
+  --color-vault-card: #1C1F29;
+
+  /* Light Palette Tokens */
+  --color-light-primary: #1639AE;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #3653C7;
+  --color-light-on-primary-container: #CFD5FF;
+  --color-light-secondary: #7A5900;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-surface: #FAF8FF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F3FF;
+  --color-light-surface-container: #ECEDFA;
+  --color-light-surface-container-high: #E4E6F5;
+  --color-light-surface-container-highest: #D9DCED;
+  --color-light-on-surface: #181B24;
+  --color-light-on-surface-variant: #4E5163;
+  --color-light-outline: #757685;
+  --color-light-outline-variant: #CBD0E2;
+
+  /* Dark Palette Tokens */
+  --color-dark-primary: #B8C3FF;
+  --color-dark-on-primary: #002387;
+  --color-dark-primary-container: #3653C7;
+  --color-dark-on-primary-container: #CFD5FF;
+  --color-dark-secondary: #EEC063;
+  --color-dark-on-secondary: #402D00;
+  --color-dark-surface: #10131C;
+  --color-dark-surface-container-lowest: #0B0E17;
+  --color-dark-surface-container-low: #181B24;
+  --color-dark-surface-container: #1C1F29;
+  --color-dark-surface-container-high: #252834;
+  --color-dark-surface-container-highest: #303340;
+  --color-dark-on-surface: #E4E6F2;
+  --color-dark-on-surface-variant: #A8ACC0;
+  --color-dark-outline: #8E909F;
+  --color-dark-outline-variant: #2E3242;
+
+  /* Typography */
+  --font-display: "Wix Madefor Display", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Wix Madefor Display", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .dark body,
+  html.dark {
+    background-color: #10131C;
+    color: #E4E6F2;
+  }
+
+  html:not(.dark) {
+    background-color: #FAF8FF;
+    color: #181B24;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #EEC063;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.lite-mode *,
+.lite-mode *::before,
+.lite-mode *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle range input for rating slider */
+input[type="range"].vault-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #2E3242;
+}
+
+html:not(.dark) input[type="range"].vault-slider {
+  background: #CBD0E2;
+}
+
+input[type="range"].vault-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #EEC063;
+  border: 2px solid #10131C;
+  cursor: pointer;
+}
+
+html:not(.dark) input[type="range"].vault-slider::-webkit-slider-thumb {
+  border-color: #FFFFFF;
+  background: #3653C7;
+}
